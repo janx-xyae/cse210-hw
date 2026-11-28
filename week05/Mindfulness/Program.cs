@@ -1,9 +1,53 @@
 using System;
+using System.Threading;
 
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello World! This is the Mindfulness Project.");
+        int activitiesCompleted = 0;
+        string choice = "";
+
+        while (choice != "4")
+        {
+
+            Console.Clear();
+            Console.WriteLine($"Mindfulness Program (Activities completed this session: {activitiesCompleted})\n");
+            Console.WriteLine("Menu Options:");
+            Console.WriteLine("  1. Start breathing activity");
+            Console.WriteLine("  2. Start reflecting activity");
+            Console.WriteLine("  3. Start listing activity");
+            Console.WriteLine("  4. Quit");
+            Console.Write("Select a choice from the menu: ");
+            choice = Console.ReadLine();
+
+            if (choice == "1")
+            {
+                BreathingActivity breathing = new BreathingActivity();
+                breathing.Run();
+                activitiesCompleted++;
+            }
+            else if (choice == "2")
+            {
+                ReflectingActivity reflecting = new ReflectingActivity();
+                reflecting.Run();
+                activitiesCompleted++;
+            }
+            else if (choice == "3")
+            {
+                ListingActivity listing = new ListingActivity();
+                listing.Run();
+                activitiesCompleted++;
+            }
+            else if (choice == "4")
+            {
+                Console.WriteLine("\nThank you for taking time to be mindful today. Goodbye!");
+            }
+            else
+            {
+                Console.WriteLine("\nInvalid option. Please select 1-4.");
+                Thread.Sleep(1500);
+            }
+        }
     }
 }
